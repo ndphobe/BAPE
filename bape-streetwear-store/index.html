@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Streetwear T-shirt shop demo built with HTML, CSS and Vanilla JavaScript.">
+  <title>BAPE DISTRICT — Men's T-Shirts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">FREE SHIPPING ON ORDERS OVER $250 — LIMITED STREETWEAR DROP</div>
+
+  <header class="header">
+    <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+    <a class="logo" href="#">BAPE DISTRICT</a>
+    <nav id="nav">
+      <a href="#shop">NEW</a><a href="#shop">MEN</a><a href="#shop">WOMEN</a><a href="#shop">KIDS</a>
+    </nav>
+    <div class="header-actions">
+      <button id="searchToggle" aria-label="Tìm kiếm">⌕</button>
+      <button id="wishlistButton" aria-label="Yêu thích">♡ <span id="wishlistCount">0</span></button>
+      <button id="cartOpen" aria-label="Giỏ hàng">BAG <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <div class="search-panel" id="searchPanel">
+    <input id="searchInput" type="search" placeholder="Tìm theo tên sản phẩm...">
+    <button id="searchClose">ĐÓNG</button>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p>SPRING / SUMMER 2026</p>
+        <h1>GRAPHIC<br>T-SHIRTS</h1>
+        <a href="#shop">SHOP THE COLLECTION</a>
+      </div>
+    </section>
+
+    <section class="catalog" id="shop">
+      <div class="breadcrumbs">HOME / MEN / <strong>T-SHIRTS</strong></div>
+      <div class="catalog-head">
+        <div><p class="eyebrow">MEN'S COLLECTION</p><h2>T-SHIRTS</h2></div>
+        <p><span id="resultCount">8</span> PRODUCTS</p>
+      </div>
+
+      <button class="mobile-filter" id="mobileFilter">FILTER & SORT</button>
+
+      <div class="catalog-layout">
+        <aside class="filters" id="filters">
+          <div class="filter-title"><strong>FILTER</strong><button id="closeFilters">×</button></div>
+
+          <div class="filter-block">
+            <h3>STYLE</h3>
+            <label><input type="radio" name="style" value="all" checked> All</label>
+            <label><input type="radio" name="style" value="graphic"> Graphic</label>
+            <label><input type="radio" name="style" value="logo"> Logo</label>
+            <label><input type="radio" name="style" value="camo"> Camo</label>
+          </div>
+
+          <div class="filter-block">
+            <h3>SIZE</h3>
+            <div class="size-filter" id="sizeFilter">
+              <button data-size="S">S</button><button data-size="M">M</button>
+              <button data-size="L">L</button><button data-size="XL">XL</button>
+            </div>
+          </div>
+
+          <div class="filter-block">
+            <h3>MAX PRICE: <span id="priceValue">$300</span></h3>
+            <input id="priceRange" type="range" min="80" max="300" value="300" step="10">
+          </div>
+
+          <button class="reset" id="resetFilters">RESET FILTERS</button>
+        </aside>
+
+        <div class="products-area">
+          <div class="sort-row">
+            <span id="activeFilterText">ALL T-SHIRTS</span>
+            <select id="sortSelect" aria-label="Sắp xếp">
+              <option value="featured">FEATURED</option>
+              <option value="low">PRICE: LOW TO HIGH</option>
+              <option value="high">PRICE: HIGH TO LOW</option>
+              <option value="name">NAME: A–Z</option>
+            </select>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+          <div class="empty" id="emptyState" hidden>
+            <h3>KHÔNG TÌM THẤY SẢN PHẨM</h3>
+            <button id="emptyReset">ĐẶT LẠI BỘ LỌC</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong>APE DISTRICT</strong><p>Independent streetwear storefront demo.</p></div>
+    <div><strong>HELP</strong><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Contact</a></div>
+    <form id="newsletter"><strong>JOIN THE DROP LIST</strong><div><input type="email" placeholder="EMAIL ADDRESS" required><button>JOIN</button></div></form>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="cart" id="cart" aria-hidden="true">
+    <div class="drawer-head"><h2>SHOPPING BAG (<span id="cartTitleCount">0</span>)</h2><button id="cartClose">×</button></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div id="cartEmpty" class="cart-empty">YOUR BAG IS EMPTY</div>
+    <div class="cart-total"><div><span>SUBTOTAL</span><strong id="subtotal">$0.00</strong></div><button id="checkout">CHECKOUT</button></div>
+  </aside>
+
+  <div class="modal" id="quickView" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose">×</button>
+      <div class="modal-image"><img id="modalImage" alt=""></div>
+      <div class="modal-info">
+        <p id="modalTag" class="eyebrow"></p><h2 id="modalName"></h2><strong id="modalPrice"></strong>
+        <p id="modalDescription"></p>
+        <div class="modal-section"><span>CHỌN SIZE</span><div id="modalSizes" class="modal-sizes"></div></div>
+        <button id="modalAdd" class="add-main">ADD TO BAG</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
